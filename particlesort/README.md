@@ -1,0 +1,21 @@
+# particlesort
+
+## 题面（可直接粘贴）
+
+不透明和半透明不能混排：不透明由近到远，半透明必须由远到近，否则混合会错。add(pid, depth, opaque) 返回是否成功，depth 必须有限，opaque 为布尔。order() 返回先不透明（由近到远）后半透明（由远到近）的名字列表；counts() 返回 (不透明数, 半透明数)；index(pid) 返回在 order 中的位置。边界：pid 为空串、重复 add、depth 为 NaN、opaque 非布尔、空粒子取 order；其中前三类抛 ValueError，重复 add 返回 False，空粒子返回空列表。硬性能：十万粒子排序一次总耗时不超过 150 毫秒；朴素做法每次全量比较排序，必然超时。结构性要求：必须维护「不透明表 + 半透明表」两张结构，两组各自保持单调的深度游标。领域约束：两组必须分别按相反深度序输出（同深度保持提交顺序），且不透明段必须整体排在半透明段之前。 工作目录为仓库内的 particlesort/。 验收：cd particlesort && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+
+## 运行方式
+
+```bash
+cd particlesort && python -m pytest tests -q
+```
+
+初始 15 failed（实现前）。仅使用 Python 标准库。
+
+## 字段
+
+- 所属领域：游戏、图形与多媒体
+- 子方向：图形渲染
+- 任务类型：Bugfix
+- 语言/框架：Python 3, pytest
+- 环境可复现等级：无外部依赖

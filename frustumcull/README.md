@@ -1,0 +1,21 @@
+# frustumcull
+
+## 题面（可直接粘贴）
+
+剔除要三态：整块在内、整块在外、还是跨界，跨界不能直接丢。构造参数 matrix 为 4x4 有限数矩阵（行主序），非法抛 ValueError。planes() 返回 6 个归一化平面；sphere(x, y, z, r) 返回 in/out/cross；box(x0, y0, z0, x1, y1, z1) 返回 in/out/cross；count() 返回平面数。边界：矩阵形状不符、分量 NaN、矩阵奇异、半径非正、盒子反序、点含 NaN；全部抛 ValueError。硬性能：十万次 box 测试总耗时不超过 150 毫秒；朴素做法每次重算平面与顶点集，必然超时。结构性要求：必须维护「6 个归一化平面」数组，球测试用中心距离加半径，盒子测试用 p 顶点与 n 顶点。领域约束：球必须按中心到平面距离与半径比较得出三态，盒子必须选沿法线的 p 顶点判外、n 顶点判内，任一平面判定为外即可提前返回 out。 工作目录为仓库内的 frustumcull/。 验收：cd frustumcull && python -m pytest tests -q。 实现只允许使用 Python 标准库。
+
+## 运行方式
+
+```bash
+cd frustumcull && python -m pytest tests -q
+```
+
+初始 15 failed（实现前）。仅使用 Python 标准库。
+
+## 字段
+
+- 所属领域：游戏、图形与多媒体
+- 子方向：图形渲染
+- 任务类型：Bugfix
+- 语言/框架：Python 3, pytest
+- 环境可复现等级：无外部依赖
